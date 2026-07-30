@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#191715" />
+    <meta name="description" content="The wedding celebration of Vetri and Jeevitha." />
+    <title>Vetri &amp; Jeevitha — 22–23 August 2026</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+      :root { --ink:#211d1a; --paper:#f7f2e9; --mist:#eee5d6; --gold:#af8844; --gold-pale:#e5c990; --night:#191715; --card:rgba(255,255,255,.65); --line:rgba(55,41,24,.13); }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { margin:0; color:var(--ink); background:var(--paper); font-family:"DM Sans",sans-serif; -webkit-font-smoothing:antialiased; }
+      a { color:inherit; text-decoration:none; }
+      button { font:inherit; }
+      .skip { position:absolute; left:-999px; top:0; background:#fff; padding:1rem; z-index:20; }
+      .skip:focus { left:1rem; top:1rem; }
+      .nav { position:fixed; z-index:10; inset:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:1.1rem clamp(1.2rem,4vw,4rem); color:#fff; transition:background .35s, color .35s, box-shadow .35s; }
+      .nav.scrolled { background:rgba(247,242,233,.9); backdrop-filter:blur(18px); color:var(--ink); box-shadow:0 1px 0 var(--line); }
+      .brand { font:600 1.05rem "Playfair Display",serif; letter-spacing:.02em; }
+      .nav-links { display:flex; gap:1.25rem; align-items:center; font-size:.82rem; font-weight:600; }
+      .nav-links a { opacity:.85; }
+      .nav-links a:hover { opacity:1; }
+      .nav .share-mini { border:1px solid currentColor; border-radius:99px; padding:.5rem .8rem; }
+      .hero { min-height:100svh; position:relative; overflow:hidden; color:#fff; background:radial-gradient(circle at 80% 10%,#876d48 0,transparent 28%), radial-gradient(circle at 12% 82%,#4b3b2c 0,transparent 32%), #191715; display:grid; place-items:center; isolation:isolate; }
+      .hero::before { content:""; position:absolute; inset:0; opacity:.18; background-image:linear-gradient(120deg,transparent 0 49%,rgba(255,255,255,.6) 50%,transparent 51%),linear-gradient(60deg,transparent 0 49%,rgba(255,255,255,.4) 50%,transparent 51%); background-size:110px 190px; mix-blend-mode:soft-light; }
+      .orbs { position:absolute; inset:0; overflow:hidden; z-index:-1; }
+      .orb { position:absolute; border:1px solid rgba(229,201,144,.24); border-radius:50%; }
+      .orb.one { width:44rem; height:44rem; top:-19rem; right:-16rem; }
+      .orb.two { width:32rem; height:32rem; bottom:-16rem; left:-12rem; }
+      .petal { position:absolute; width:12px; height:18px; border-radius:100% 0 100% 0; background:linear-gradient(135deg,#f2dbae,#bd8d55); opacity:.34; animation:fall linear infinite; transform:rotate(20deg); }
+      @keyframes fall { from { transform:translate3d(0,-12vh,0) rotate(0deg); } to { transform:translate3d(10vw,112vh,0) rotate(330deg); } }
+      .hero-content { width:min(92vw,850px); text-align:center; padding:7rem 0 3rem; animation:rise .9s both cubic-bezier(.2,.8,.2,1); }
+      @keyframes rise { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+      .eyebrow { text-transform:uppercase; letter-spacing:.24em; font-size:.68rem; font-weight:700; color:var(--gold-pale); }
+      .hero h1 { font:500 clamp(3.5rem,11vw,7.9rem)/.9 "Playfair Display",serif; margin:.9rem 0 1.25rem; letter-spacing:-.055em; }
+      .hero h1 span { display:block; font-style:italic; color:#ead4a5; font-size:.49em; letter-spacing:0; margin:.16em 0; }
+      .hero-copy { margin:0 auto; max-width:38rem; color:rgba(255,255,255,.8); font:400 clamp(1rem,2vw,1.2rem)/1.55 "Playfair Display",serif; }
+      .hero-date { margin:1.8rem auto 2.2rem; display:inline-flex; gap:.8rem; align-items:center; font-size:.78rem; letter-spacing:.13em; text-transform:uppercase; font-weight:700; }
+      .hero-date::before,.hero-date::after { content:""; width:2.6rem; height:1px; background:var(--gold-pale); opacity:.65; }
+      .actions { display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; }
+      .button { border:1px solid transparent; border-radius:99px; min-height:46px; padding:.78rem 1.05rem; display:inline-flex; align-items:center; justify-content:center; gap:.45rem; font-size:.86rem; font-weight:700; cursor:pointer; transition:transform .2s, background .2s, border-color .2s; }
+      .button:hover { transform:translateY(-2px); }
+      .button.gold { background:linear-gradient(120deg,#d8b470,#f1d798,#b98e4b); color:#2c2114; box-shadow:0 8px 25px rgba(0,0,0,.22); }
+      .button.ghost { border-color:rgba(255,255,255,.46); color:#fff; background:rgba(255,255,255,.06); backdrop-filter:blur(8px); }
+      .hero .scroll-hint { position:absolute; bottom:1.35rem; letter-spacing:.18em; font-size:.6rem; text-transform:uppercase; opacity:.6; }
+      main { overflow:hidden; }
+      section { padding:clamp(4.6rem,9vw,8rem) clamp(1.25rem,5vw,4.5rem); }
+      .section-wrap { max-width:1120px; margin:auto; }
+      .section-kicker { color:#9c7235; font-weight:700; letter-spacing:.18em; text-transform:uppercase; font-size:.66rem; }
+      h2 { margin:.45rem 0 1.2rem; font:500 clamp(2.25rem,5vw,4.25rem)/1 "Playfair Display",serif; letter-spacing:-.045em; }
+      .intro { max-width:42rem; font:400 1.14rem/1.75 "Playfair Display",serif; color:#5a5047; }
+      .details { background:#efe8dc; }
+      .event-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; margin-top:2.7rem; }
+      .event-card { position:relative; min-height:330px; overflow:hidden; border:1px solid var(--line); border-radius:1.35rem; padding:clamp(1.5rem,3vw,2.6rem); display:flex; flex-direction:column; justify-content:space-between; background:var(--card); box-shadow:0 16px 40px rgba(73,55,31,.06); }
+      .event-card::after { content:""; position:absolute; inset:auto -90px -105px auto; width:220px; height:220px; border:1px solid rgba(175,136,68,.25); border-radius:50%; }
+      .event-number { color:#b28b4f; font:500 3.3rem/1 "Playfair Display",serif; }
+      .event-card h3 { font:500 clamp(1.85rem,4vw,2.65rem)/1.05 "Playfair Display",serif; margin:1rem 0 .6rem; letter-spacing:-.035em; }
+      .event-card p { color:#695f55; line-height:1.6; margin:.2rem 0; }
+      .event-meta { border-top:1px solid var(--line); padding-top:1rem; margin-top:1.35rem; font-size:.9rem; font-weight:600; }
+      .venue { background:var(--night); color:#fff; position:relative; }
+      .venue::before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 87% 55%,rgba(182,141,78,.3),transparent 28%); pointer-events:none; }
+      .venue .section-kicker { color:#e2c184; }
+      .venue .intro { color:rgba(255,255,255,.72); }
+      .venue-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:3rem; align-items:end; }
+      .address { font:500 clamp(1.65rem,3vw,2.55rem)/1.25 "Playfair Display",serif; letter-spacing:-.025em; }
+      .address span { color:#e7cc99; }
+      .map-card { border:1px solid rgba(255,255,255,.2); border-radius:1.2rem; padding:1.5rem; background:rgba(255,255,255,.06); min-height:210px; display:flex; flex-direction:column; justify-content:space-between; }
+      .map-symbol { color:#e9cf9d; font-size:2rem; }
+      .venue .button.ghost { width:max-content; }
+      .countdown-area { text-align:center; background:linear-gradient(180deg,#f7f2e9,#eee1cb); }
+      .countdown-area .intro { margin:0 auto; }
+      .countdown { display:grid; grid-template-columns:repeat(4,1fr); max-width:740px; margin:2.7rem auto 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+      .unit { padding:1.3rem .5rem 1.45rem; position:relative; }
+      .unit + .unit::before { content:""; position:absolute; height:44%; width:1px; background:var(--line); left:0; top:28%; }
+      .unit strong { display:block; color:#8c692f; font:500 clamp(2.2rem,6vw,4.6rem)/1 "Playfair Display",serif; letter-spacing:-.055em; }
+      .unit span { display:block; margin-top:.5rem; font-size:.63rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#796f63; }
+      .gallery { background:#dcd0bd; }
+      .gallery-top { display:flex; justify-content:space-between; gap:2rem; align-items:end; }
+      .gallery-note { color:#695f55; max-width:20rem; line-height:1.55; font-size:.92rem; }
+      .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:2.6rem; }
+      .gallery-tile { position:relative; overflow:hidden; min-height:0; aspect-ratio:4/5; border-radius:1rem; background:#8a7258 center/cover no-repeat; color:#fff; display:flex; align-items:end; padding:1.1rem; isolation:isolate; }
+      .gallery-tile::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.8; transition:transform .5s; background:linear-gradient(145deg,rgba(255,230,188,.35),transparent 48%),linear-gradient(0deg,rgba(0,0,0,.4),transparent 58%); }
+      .gallery-tile:hover::before { transform:scale(1.07); }
+      .gallery-tile.big { background-image:linear-gradient(135deg,rgba(111,86,64,.45),rgba(178,144,105,.2)),url('assets/our-story.jpg'); }
+      .gallery-tile.two { background-image:linear-gradient(135deg,rgba(180,151,117,.45),rgba(99,70,55,.2)),url('assets/the-beginning.jpg'); }
+      .gallery-tile.three { background-image:linear-gradient(135deg,rgba(74,70,66,.45),rgba(168,134,97,.2)),url('assets/always.jpg'); }
+      .gallery-tile.four { background-image:linear-gradient(135deg,rgba(209,182,147,.45),rgba(119,93,69,.2)),url('assets/forever-starts-here.jpg'); }
+      .gallery-tile em { font:500 1.15rem "Playfair Display",serif; }
+      .gallery-tile small { display:block; margin-top:.25rem; opacity:.78; }
+      .invitation { background:#f7f2e9; }
+      .invite-layout { display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(2rem,6vw,6rem); align-items:center; }
+      .invite-visual { position:relative; aspect-ratio:4/5; max-width:400px; width:100%; margin:auto; border-radius:1.25rem; overflow:hidden; background:#30281f; box-shadow:0 25px 60px rgba(54,35,18,.25); }
+      .invite-visual::before { content:""; position:absolute; inset:14px; border:1px solid rgba(235,207,151,.6); border-radius:.75rem; }
+      .invite-fallback { height:100%; display:grid; place-content:center; padding:2rem; color:#f2dbad; text-align:center; background:radial-gradient(circle at 10% 90%,#7b6247,transparent 30%),radial-gradient(circle at 90% 10%,#947341,transparent 30%),#252019; }
+      .invite-fallback .tiny { text-transform:uppercase; letter-spacing:.2em; font-size:.6rem; }
+      .invite-fallback b { font:500 clamp(2.2rem,7vw,4rem)/.9 "Playfair Display",serif; margin:1rem 0; }
+      .invite-fallback i { color:#e6c789; font:400 1.2rem "Playfair Display",serif; }
+      #invitationImage { display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:2; }
+      #invitationImage.loaded { display:block; }
+      .invite-text .button { margin-top:1rem; color:#fff; background:var(--ink); }
+      .contact { background:#201c18; color:#fff; }
+      .contact .section-kicker { color:#e4c184; }
+      .contact .intro { color:rgba(255,255,255,.7); }
+      .contact-grid { margin-top:2.8rem; display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; }
+      .person-card { border:1px solid rgba(255,255,255,.18); border-radius:1.2rem; padding:1.55rem; background:rgba(255,255,255,.04); }
+      .person-card .role { color:#dfbd7e; text-transform:uppercase; letter-spacing:.16em; font-size:.65rem; font-weight:700; }
+      .person-card h3 { font:500 2rem "Playfair Display",serif; margin:.55rem 0 1.2rem; }
+      .contact-actions { display:flex; flex-wrap:wrap; gap:.65rem; }
+      .contact-actions .button { color:#fff; background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.22); min-height:39px; padding:.55rem .75rem; font-size:.78rem; }
+      .contact-actions .button.unavailable { opacity:.48; cursor:default; }
+      footer { background:#15120f; color:rgba(255,255,255,.7); text-align:center; padding:2.6rem 1rem 3rem; }
+      footer strong { display:block; color:#ebd4a6; font:500 1.8rem "Playfair Display",serif; margin-bottom:.45rem; }
+      footer p { font-size:.78rem; margin:0; }
+      .toast { position:fixed; z-index:20; left:50%; bottom:1.25rem; transform:translate(-50%,120px); opacity:0; transition:.25s; background:#211d1a; color:#fff; padding:.75rem 1rem; border-radius:99px; box-shadow:0 10px 30px rgba(0,0,0,.2); font-size:.82rem; }
+      .toast.show { transform:translate(-50%,0); opacity:1; }
+      /* Each content block unfolds only as it enters the guest's view. */
+      .reveal { opacity:0; transform:translateY(30px); filter:blur(7px); transition:opacity .82s cubic-bezier(.2,.7,.2,1), transform .82s cubic-bezier(.2,.7,.2,1), filter .82s cubic-bezier(.2,.7,.2,1); transition-delay:var(--reveal-delay,0ms); }
+      .reveal.is-visible { opacity:1; transform:translateY(0); filter:blur(0); }
+      @media (max-width:700px) { .nav-links a:not(.share-mini) { display:none; } .nav { padding:1rem 1.2rem; } .event-grid,.venue-grid,.invite-layout,.contact-grid { grid-template-columns:1fr; } .event-card { min-height:280px; } .venue-grid { gap:2rem; } .gallery-top { display:block; } .gallery-grid { grid-template-columns:1fr 1fr; } .countdown { margin-inline:-.8rem; } .unit strong { font-size:2.2rem; } .hero h1 { font-size:clamp(3.75rem,18vw,5.7rem); } }
+      @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .reveal { opacity:1; transform:none; filter:none; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#details">Skip to wedding details</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">V &amp; J</a>
+      <div class="nav-links"><a href="#details">Events</a><a href="#venue">Venue</a><a href="#gallery">Memories</a><a class="share-mini" href="#" data-share>Share ↗</a></div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="orbs" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span><i class="petal" style="left:9%;animation-duration:17s;animation-delay:-7s"></i><i class="petal" style="left:28%;animation-duration:20s;animation-delay:-16s"></i><i class="petal" style="left:66%;animation-duration:15s;animation-delay:-4s"></i><i class="petal" style="left:84%;animation-duration:23s;animation-delay:-12s"></i></div>
+      <div class="hero-content">
+        <div class="eyebrow">Together with their families</div>
+        <h1>Vetri <span>&amp;</span> Jeevitha</h1>
+        <p class="hero-copy">Two souls, one promise, a lifetime of love.</p>
+        <div class="hero-date">22 &amp; 23 August 2026 · Kanchipuram</div>
+        <div class="actions"><a class="button gold" data-map href="#venue">📍 Get Directions</a><a class="button ghost" href="#details">Celebrate with us ↓</a></div>
+      </div>
+      <div class="scroll-hint">Scroll to unfold</div>
+    </header>
+
+    <main>
+      <section class="details" id="details">
+        <div class="section-wrap">
+          <div class="section-kicker">Save the date</div>
+          <h2>Two beautiful moments,<br />one celebration.</h2>
+          <p class="intro">We would be honored by your presence as we begin our life together, surrounded by the people we love.</p>
+          <div class="event-grid">
+            <article class="event-card"><div><div class="event-number">01</div><h3>Reception</h3><p>Saturday, 22 August 2026</p><p>7:00 PM onwards</p></div><div class="event-meta">An evening of joy, blessings &amp; celebration</div></article>
+            <article class="event-card"><div><div class="event-number">02</div><h3>Sumuhurtham</h3><p>Sunday, 23 August 2026</p><p>4:30 AM – 6:00 AM</p></div><div class="event-meta">The sacred beginning of our forever</div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="venue" id="venue">
+        <div class="section-wrap venue-grid"><div><div class="section-kicker">The venue</div><h2>Meet us in<br />Kanchipuram.</h2><p class="address">JC Wedding Hall<br /><span>15A Chetty Street</span><br />Little Kanchipuram, Kanchipuram</p></div><div class="map-card"><div><div class="map-symbol">⌖</div><p>Open the venue in Google Maps for turn-by-turn navigation.</p></div><a class="button ghost" data-map href="#">Get Directions ↗</a></div></div>
+      </section>
+
+      <section class="countdown-area" aria-labelledby="countdown-title">
+        <div class="section-wrap"><div class="section-kicker">The wait is nearly over</div><h2 id="countdown-title">Counting down to<br />our sacred beginning.</h2><p class="intro">Until Sumuhurtham on Sunday, 23 August 2026 at 4:30 AM.</p><div class="countdown" aria-live="polite"><div class="unit"><strong id="days">00</strong><span>Days</span></div><div class="unit"><strong id="hours">00</strong><span>Hours</span></div><div class="unit"><strong id="minutes">00</strong><span>Minutes</span></div><div class="unit"><strong id="seconds">00</strong><span>Seconds</span></div></div></div>
+      </section>
+
+      <section class="gallery" id="gallery">
+        <div class="section-wrap"><div class="gallery-top"><div><div class="section-kicker">Our little story</div><h2>Moments we’ll<br />treasure forever.</h2></div><p class="gallery-note">A few corners waiting for your favorite engagement and pre-wedding photographs. Replace these visual panels with your own images when they are ready.</p></div><div class="gallery-grid" aria-label="Wedding photo gallery placeholders"><div class="gallery-tile big"><div><em>Our story</em><small>A love worth celebrating</small></div></div><div class="gallery-tile two"><div><em>The beginning</em><small>Engagement</small></div></div><div class="gallery-tile three"><div><em>Always</em><small>Pre-wedding</small></div></div><div class="gallery-tile four"><div><em>Forever starts here</em><small>22–23 August 2026</small></div></div></div></div>
+      </section>
+
+      <section class="invitation" id="invitation">
+        <div class="section-wrap invite-layout"><div class="invite-visual"><div class="invite-fallback"><span class="tiny">A celebration of love</span><b>Vetri<br /><i>&amp;</i><br />Jeevitha</b><span class="tiny">22 · 23 · 08 · 2026</span></div><img id="invitationImage" src="assets/invitation.jpg" alt="Vetri and Jeevitha wedding invitation" /></div><div class="invite-text"><div class="section-kicker">The invitation</div><h2>Made with love,<br />for the people<br />we hold dear.</h2><p class="intro">Your original invitation will appear here once the file is placed in the <code>assets</code> folder. Until then, the site keeps its elegant, ready-to-share look.</p><a href="#details" class="button">View celebration details</a></div></div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="section-wrap"><div class="section-kicker">Stay connected</div><h2>Celebrate with us.</h2><p class="intro">Add the couple’s preferred phone numbers in the small configuration block at the bottom of this page to activate Call and WhatsApp.</p><div class="contact-grid"><article class="person-card"><div class="role">The groom</div><h3>Vetri</h3><div class="contact-actions"><a class="button unavailable" id="groomCall" href="#contact">📞 Call</a><a class="button unavailable" id="groomWhatsApp" href="#contact">💬 WhatsApp</a></div></article><article class="person-card"><div class="role">The bride</div><h3>Jeevitha</h3><div class="contact-actions"><a class="button unavailable" id="brideCall" href="#contact">📞 Call</a><a class="button unavailable" id="brideWhatsApp" href="#contact">💬 WhatsApp</a></div></article></div><div class="actions" style="margin-top:1.35rem;justify-content:flex-start"><button class="button gold" type="button" id="calendarButton">📅 Add to Calendar</button><button class="button ghost" type="button" data-share>↗ Share invitation</button></div></div>
+      </section>
+    </main>
+    <footer><strong>Vetri &amp; Jeevitha</strong><p>We cannot wait to celebrate with you.</p></footer>
+    <div class="toast" role="status" aria-live="polite" id="toast">Link copied to your clipboard</div>
+
+    <script>
+      /* QUICK PERSONALIZATION — leave a value empty to keep its button politely inactive. */
+      const invitation = {
+        groomPhone: '',       // e.g. '919876543210' (country code, no + or spaces)
+        bridePhone: '',       // e.g. '919876543210'
+        rsvpEmail: '',        // kept for a future RSVP form, if desired
+        venue: 'JC Wedding Hall, 15A Chetty Street, Little Kanchipuram, Kanchipuram',
+        weddingStart: new Date('2026-08-23T04:30:00+05:30'),
+      };
+
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(invitation.venue)}`;
+      document.querySelectorAll('[data-map]').forEach(link => link.href = mapUrl);
+      document.querySelectorAll('[data-map]').forEach(link => { link.target = '_blank'; link.rel = 'noopener'; });
+
+      function activateContact(person, number) {
+        const call = document.getElementById(`${person}Call`);
+        const whatsapp = document.getElementById(`${person}WhatsApp`);
+        if (!number || !/^\d{8,15}$/.test(number)) return;
+        call.href = `tel:+${number}`;
+        whatsapp.href = `https://wa.me/${number}?text=${encodeURIComponent('Hello! I am delighted to celebrate with Vetri and Jeevitha.')}`;
+        whatsapp.target = '_blank'; whatsapp.rel = 'noopener';
+        [call, whatsapp].forEach(button => button.classList.remove('unavailable'));
+      }
+      activateContact('groom', invitation.groomPhone);
+      activateContact('bride', invitation.bridePhone);
+
+      const el = { days: document.getElementById('days'), hours: document.getElementById('hours'), minutes: document.getElementById('minutes'), seconds: document.getElementById('seconds') };
+      function updateCountdown() {
+        let remaining = Math.max(0, invitation.weddingStart - new Date());
+        const values = { days: Math.floor(remaining / 86400000), hours: Math.floor(remaining / 3600000) % 24, minutes: Math.floor(remaining / 60000) % 60, seconds: Math.floor(remaining / 1000) % 60 };
+        Object.entries(values).forEach(([key, value]) => el[key].textContent = String(value).padStart(2, '0'));
+      }
+      updateCountdown(); setInterval(updateCountdown, 1000);
+
+      document.getElementById('invitationImage').addEventListener('load', event => event.target.classList.add('loaded'));
+      window.addEventListener('scroll', () => document.querySelector('.nav').classList.toggle('scrolled', scrollY > 35), { passive: true });
+
+      // Reveal the invitation story in small, elegant steps as the page is scrolled.
+      const revealTargets = document.querySelectorAll('.section-kicker, .section-wrap > h2, .section-wrap > .intro, .event-card, .venue-grid > div, .countdown, .gallery-top, .gallery-tile, .invite-visual, .invite-text, .person-card, .contact .actions');
+      revealTargets.forEach((element, index) => {
+        element.classList.add('reveal');
+        element.style.setProperty('--reveal-delay', `${(index % 4) * 95}ms`);
+      });
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: .12, rootMargin: '0px 0px -42px 0px' });
+        revealTargets.forEach(element => revealObserver.observe(element));
+      } else {
+        revealTargets.forEach(element => element.classList.add('is-visible'));
+      }
+
+      const toast = document.getElementById('toast');
+      function showToast(message) { toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2300); }
+      document.querySelectorAll('[data-share]').forEach(button => button.addEventListener('click', async event => {
+        event.preventDefault();
+        const shareData = { title: 'Vetri & Jeevitha — Wedding Invitation', text: 'Join us in celebrating Vetri & Jeevitha on 22–23 August 2026.', url: location.href };
+        if (navigator.share) { try { await navigator.share(shareData); } catch (_) {} }
+        else { await navigator.clipboard.writeText(location.href); showToast('Invitation link copied'); }
+      }));
+
+      document.getElementById('calendarButton').addEventListener('click', () => {
+        const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Vetri & Jeevitha//Wedding//EN','BEGIN:VEVENT','UID:vetri-jeevitha-reception-2026','DTSTAMP:20260701T000000Z','DTSTART:20260822T190000','DTEND:20260822T220000','SUMMARY:Vetri & Jeevitha — Reception','LOCATION:JC Wedding Hall, Kanchipuram','DESCRIPTION:Join us for the wedding reception.','END:VEVENT','BEGIN:VEVENT','UID:vetri-jeevitha-wedding-2026','DTSTAMP:20260701T000000Z','DTSTART:20260823T043000','DTEND:20260823T060000','SUMMARY:Vetri & Jeevitha — Sumuhurtham','LOCATION:JC Wedding Hall, Kanchipuram','DESCRIPTION:Join us for the wedding ceremony.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+        const download = document.createElement('a');
+        download.href = URL.createObjectURL(new Blob([ics], { type:'text/calendar;charset=utf-8' }));
+        download.download = 'vetri-jeevitha-wedding.ics'; download.click(); URL.revokeObjectURL(download.href);
+        showToast('Calendar file downloaded');
+      });
+    </script>
+  </body>
+</html>
